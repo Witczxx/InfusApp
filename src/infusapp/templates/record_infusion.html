@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% block head %}
+<title>Record Infusion</title>
+{% endblock %} {% block body %}
+<h1>Record Infusion</h1>
+<form action="/record_infusion" method="post">
+  <p>
+    Enter Patient Name:
+    <input type="text" name="patient_name" />
+  </p>
+  <p>
+    Enter Medication Name:
+    <input type="text" name="medi_name_input" />
+  </p>
+  <fieldset>
+    <legend>Choose one of the found Medications:</legend>
+    <!-- 
+      Here we have to figure out how to convert query results into a radio 
+      Something like this:
+        {{ for X in Y }}
+        <input type="radio" name="{{ xyz }}" />
+        {{ for end}}
+    -->
+  </fieldset>
+  <p>
+    Choose one of the found Medications:
+    <input type="radio" name="medi_name" />
+  </p>
+  <p>Choose</p>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block head %}
+<title>Home</title>
+{% endblock %} {% block body %}
+<h1>Home: Please Choose</h1>
+<form action="/record_infusion" method="get">
+  <button type="submit" name="record_infusion">Record Infusion</button>
+</form>
+<form action="/check_records" method="get">
+  <button type="submit" name="check_records">Check Records</button>
+</form>
+<form action="/app_explanation" method="get">
+  <button type="submit" name="app_explanation">App Explanation</button>
+</form>
+<form action="/logout" method="post">
+  <button type="submit" name="logout">Logout</button>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block head %}
+<title>App Explanation</title>
+{% endblock %} {% block body %}
+<h1>InfusApp: An Introduction</h1>
+<h2>What is InfusApp</h2>
+<p>InfusApp is tool to record infusions performed by nurses.</p>
+<h2>How InfusApp works</h2>
+<p>
+  Once you are registered and logged in as a nurse, you are directly allowed to
+  record infusions! When recording an infusion, enter the patient's name and the
+  medication/liquid you are going to infuse. Press the button three time in the
+  rhythm of the falling drops on your patient's plugged infusion. The app will
+  automatically record your infusion start as well as the calculated ending,
+  which also helps you to know when to unplug the infusion. Additionally, you
+  can check all infusions that you have recorded so far.
+</p>
+<form action="/home" method="get">
+  <button type="submit">Understood!</button>
+</form>
+{% endblock %}
