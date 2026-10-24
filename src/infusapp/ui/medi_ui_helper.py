@@ -1,16 +1,16 @@
-from infusapp.exceptions.exceptions import DocumentationAborted
 from sqlite3 import Row
+
+from infusapp.exceptions.exceptions import DocumentationAborted
+
 
 class MediUiHelper:
 
-
     def get_ingredients_input_data(self, medi_service) -> tuple:
         user_input = input("Input: ").upper()
-        if user_input.lower() == 'q':
+        if user_input.lower() == "q":
             raise DocumentationAborted()
         fetched_data: list[Row] = medi_service.fetch_data(user_input=user_input)
         return fetched_data, user_input
-
 
     def get_ingredients_list(
         self, medi_service, fetched_data: list[Row], user_input: str
@@ -20,17 +20,18 @@ class MediUiHelper:
         )
         return ingredients_list
 
-
     def choose_ingredient_input(self, ingredients_list: list) -> str:
         for index, ingredient in enumerate(ingredients_list):
             print(f"-> {index + 1}: {ingredient}")
         while True:
             try:
                 ingredient_input = input("Input: ")
-                if ingredient_input.lower() == 'q':
+                if ingredient_input.lower() == "q":
                     raise DocumentationAborted()
                 int_ingredient_input = int(ingredient_input) - 1
-                if int_ingredient_input  >= 0 and int_ingredient_input < len(ingredients_list):
+                if int_ingredient_input >= 0 and int_ingredient_input < len(
+                    ingredients_list
+                ):
                     break
                 else:
                     print("Please choose a number in the given range.")
@@ -38,14 +39,13 @@ class MediUiHelper:
                 print("Input is not a number")
         return ingredients_list[int_ingredient_input]
 
-
     def choose_strength_input(self, strengths) -> str:
         for index, strength in enumerate(strengths):
             print(f"-> {index + 1}: {strength}")
         while True:
             try:
                 strength_input = input("Input: ")
-                if strength_input.lower() == 'q':
+                if strength_input.lower() == "q":
                     raise DocumentationAborted()
                 strength_input = int(strength_input) - 1
                 if strength_input >= 0 and strength_input < len(strengths):
@@ -106,7 +106,7 @@ class MediUiHelper:
             print(f"-> {index + 1}: {fluid}")
         while True:
             choice = input("Input: ")
-            if choice.lower() == 'q':
+            if choice.lower() == "q":
                 raise DocumentationAborted()
             if choice in ["1", "2", "3", "4"]:
                 return int(choice) - 1
@@ -118,7 +118,7 @@ class MediUiHelper:
         print("(press 'q' to return to the home menu)")
         while True:
             raw = input("Input: ")
-            if raw.lower() == 'q':
+            if raw.lower() == "q":
                 raise DocumentationAborted()
             try:
                 choice = int(raw)

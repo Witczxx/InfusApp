@@ -1,0 +1,60 @@
+{% extends "base.html" %} {% block head %}
+
+<title>Record History</title>
+
+{% endblock %} {% block body %}
+
+<h1>Infusion Record History</h1>
+
+<!-- Filter by Nurse -->
+<form action="filtered_history" method="post">
+  <p>
+    Filter by Nurse:
+    <select name="nurse_name">
+      <option value="Max Mustermann">Max Mustermann</option>
+    </select>
+  </p>
+  <!-- Filter by Patient -->
+  <p>
+    Filter by Patient:
+    <select name="patient_name">
+      <option value="Paul Postmann">Paul Postmann</option>
+    </select>
+  </p>
+  <!-- Filter by Time -->
+  <p>
+    Filter by Start Time:
+    <input type="datetime" name="start_time" />
+  </p>
+  <p>
+    Filter by Stop Time:
+    <input type="datetime" name="stop_time" />
+  </p>
+  <p>
+  <button type="submit">Filter</button>
+  </p>
+</form>
+
+<!-- Data Table -->
+<table>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+<table>
+
+
+
+{% endblock %}

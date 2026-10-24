@@ -1,6 +1,7 @@
 import re
-from sqlite3 import Row
 from datetime import datetime, timedelta
+from sqlite3 import Row
+
 
 class MediService:
 
@@ -46,7 +47,9 @@ class MediService:
             print("Dosage Form is Unknown.")
             return "Unknown"
 
-    def calculate_datetimes(self, total_volume: int, ml_per_hour: int, start_time: datetime | None = None) -> tuple:
+    def calculate_datetimes(
+        self, total_volume: int, ml_per_hour: int, start_time: datetime | None = None
+    ) -> tuple:
         if start_time is None:
             start_time = datetime.now()
         time_dif_min: int | float = total_volume / ml_per_hour * 60

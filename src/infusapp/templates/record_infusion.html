@@ -1,30 +1,52 @@
 {% extends "base.html" %} {% block head %}
+
 <title>Record Infusion</title>
+
 {% endblock %} {% block body %}
+
 <h1>Record Infusion</h1>
-<form action="/record_infusion" method="post">
-  <p>
-    Enter Patient Name:
-    <input type="text" name="patient_name" />
-  </p>
-  <p>
-    Enter Medication Name:
-    <input type="text" name="medi_name_input" />
-  </p>
-  <fieldset>
-    <legend>Choose one of the found Medications:</legend>
-    <!-- 
-      Here we have to figure out how to convert query results into a radio 
-      Something like this:
-        {{ for X in Y }}
-        <input type="radio" name="{{ xyz }}" />
-        {{ for end}}
-    -->
-  </fieldset>
-  <p>
-    Choose one of the found Medications:
-    <input type="radio" name="medi_name" />
-  </p>
-  <p>Choose</p>
-</form>
-{% endblock %}
+
+{% if error %}
+<p style="color: red">{{ error }}</p>
+{% endif %}
+
+{% if medi_name %}
+    <form action="/home" method="get">
+{% elif patient_name and medi_list %}
+    <form action="/record_data" method="post">
+{% else %}
+    <form action="/patient_medi_input" method="post">
+{% endif %}
+
+
+<p> Enter Patient Name:
+{% if patient_name %}
+    <b> {{ patient_name }} (ID: {{ patient_id }}) </b>
+{% else %}
+    <input type="text" name="patient_input" />
+{% endif %} </p>
+
+
+<p> Enter Medication Name:
+{% if medi_name %}
+    <b> {{ medi_name }} </b>
+{% elif medi_list %}
+    <select name="medi_name">
+      {% for medi in medi_list %}
+          <option value="{{ medi }}"> {{ medi }} </option>
+      {% endfor %}
+    </select>
+    <button type="submit">Submit</button>
+{% else %}
+    <input type="text" name="medi_input" />
+    <button type="submit">Search</button>
+{% endif %} </p>
+
+
+{% if medi_name %}
+    <p>Infusion was successfully recorded!</p>
+    <button type="submit">Go back to Home</button>
+{% endif %}
+
+
+</form> {% endblock %}
