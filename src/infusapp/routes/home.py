@@ -17,9 +17,8 @@ def record_infusion():
     return render_template("record_infusion.html")
 
 
-@home_bp.route("/record_history", methods=["GET"])
-def check_records():
-    return render_template("record_history.html")
+# /history was put into an own file because of its size
+# you can find it in record_history.py
 
 
 @home_bp.route("/app_explanation", methods=["GET"])

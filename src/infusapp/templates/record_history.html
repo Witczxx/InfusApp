@@ -7,54 +7,133 @@
 <h1>Infusion Record History</h1>
 
 <!-- Filter by Nurse -->
-<form action="filtered_history" method="post">
+<form action="/history" method="get">
   <p>
     Filter by Nurse:
     <select name="nurse_name">
-      <option value="Max Mustermann">Max Mustermann</option>
+    <option value="">--All--</option>
+    {% for nurse in nurse_name_set %}
+        <option value="{{ nurse }}">{{ nurse }}</option>
+    {% endfor %}
     </select>
   </p>
   <!-- Filter by Patient -->
   <p>
     Filter by Patient:
     <select name="patient_name">
-      <option value="Paul Postmann">Paul Postmann</option>
+    <option value="">--All--</option>
+    {% for patient in patient_name_set %}
+        <option value="{{ patient }}">{{ patient }}</option>
+    {% endfor %}
     </select>
   </p>
   <!-- Filter by Time -->
   <p>
     Filter by Start Time:
-    <input type="datetime" name="start_time" />
+    <input type="datetime-local" name="start_time" />
   </p>
   <p>
     Filter by Stop Time:
-    <input type="datetime" name="stop_time" />
+    <input type="datetime-local" name="stop_time" />
   </p>
   <p>
   <button type="submit">Filter</button>
   </p>
 </form>
 
+<p>
+<form action="/home" method="get">
+<button type="submit">Back to Home Menu</button>
+</form>
+</p>
+
 <!-- Data Table -->
-<table>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-<table>
-
-
-
+{% if history_data %}
+    <table>
+      <tr>
+        <th>Nurse ID</th>
+        {% for row in history_data %}
+            <td>{{ row.nurse_id }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Nurse Name</th>
+        {% for row in history_data %}
+            <td>{{ row.nurse_name }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Patient ID</th>
+        {% for row in history_data %}
+            <td>{{ row.patient_id }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Patient Name</th>
+        {% for row in history_data %}
+            <td>{{ row.patient_name }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Ingredient</th>
+        {% for row in history_data %}
+            <td>{{ row.ingredient }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Strength</th>
+        {% for row in history_data %}
+            <td>{{ row.strength }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Unit</th>
+        {% for row in history_data %}
+            <td>{{ row.unit }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Dosage Form</th>
+        {% for row in history_data %}
+            <td>{{ row.dosage_form }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Carrier Fluid</th>
+        {% for row in history_data %}
+            <td>{{ row.carrier_fluid }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Total Volume</th>
+        {% for row in history_data %}
+            <td>{{ row.total_volume }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Drops per Minute</th>
+        {% for row in history_data %}
+            <td>{{ row.drops_per_min }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>ML per Hour</th>
+        {% for row in history_data %}
+            <td>{{ row.ml_per_hour }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Start Time</th>
+        {% for row in history_data %}
+            <td>{{ row.start_time }}</td>
+        {% endfor %}
+      </tr>
+      <tr>
+        <th>Stop Time</th>
+        {% for row in history_data %}
+            <td>{{ row.stop_time }}</td>
+        {% endfor %}
+      </tr>
+    </table>
+{% endif %}
 {% endblock %}

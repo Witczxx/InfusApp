@@ -1,0 +1,34 @@
+{% block head %}
+<title>Nurse Registration</title>
+{% endblock %} {% block body %}
+<h1>Nurse Registration</h1>
+
+{% if reg_nurse %}
+<h3>Registration Successful!</h3>
+<p>Nurse Name: <b>{{ reg_nurse.nurse_name }}</b></p>
+<p>Nurse ID: <b>{{ reg_nurse.nurse_id }}</b></p>
+{% else %}
+<form action="/register_nurse" method="post">
+  <p>
+    Nurse Name:
+    <input type="text" name="nurse_name" />
+  </p>
+  <p>
+    Password:
+    <input type="password" name="password" />
+  </p>
+  <p>
+    Repeat Password:
+    <input type="password" name="password_repeat" />
+  </p>
+  <p>
+    <button type="submit">Register</button>
+  </p>
+</form>
+{% endif %}
+
+<form action="/" method="get">
+  <button type="submit">Go Back to Login</button>
+</form>
+
+{% endblock %}

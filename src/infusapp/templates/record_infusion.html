@@ -10,9 +10,7 @@
 <p style="color: red">{{ error }}</p>
 {% endif %}
 
-{% if medi_name %}
-    <form action="/home" method="get">
-{% elif patient_name and medi_list %}
+{% if patient_name and medi_list %}
     <form action="/record_data" method="post">
 {% else %}
     <form action="/patient_medi_input" method="post">
@@ -45,8 +43,14 @@
 
 {% if medi_name %}
     <p>Infusion was successfully recorded!</p>
-    <button type="submit">Go back to Home</button>
 {% endif %}
 
+</form> 
 
-</form> {% endblock %}
+<p>
+<form action="/home" method="get">
+<button type="submit">Back to Home Menu</button>
+</form>
+</p>
+
+{% endblock %}
