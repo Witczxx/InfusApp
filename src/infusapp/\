@@ -1,0 +1,40 @@
+console.log("JS loaded ✔");
+console.log("input:", document.getElementById("patient_name_input"));
+console.log("verified area:", document.getElementById("patient_verified_area"));
+console.log("jQuery:", typeof window.$);
+
+// HTML Constants
+const patient_name_input = document.getElementById("patient_name_input");
+const patient_input_area = document.getElementById("patinet_input_area");
+const patient_verified_area = document.getElementById("patient_verified_area");
+const verified_patient_name_text = document.getElementById(
+  "verified_patient_name_text",
+);
+const verified_patient_id_text = document.getElementById(
+  "verified_patient_id_text",
+);
+const patient_error_message = document.getElementById("patient_error_message");
+
+// Event Listener
+patient_name_input.addEventListener("change", function () {
+  // $.ajax({}) = Asynchronous HTTP Request
+  $.ajax({
+    url: "/patient_input",
+    type: "POST",
+    dataType: "json",
+    data: { patient_input: patient_name_input.value },
+    success: function (response) {
+      patient_error_message.style.display = "none";
+      patient_error_message.textContent = "none";
+      patient_name_input.disabled = true;
+      patient_verified_area.style.display = "block";
+      verified_patient_id_text.textContent = response.patient_id;
+      verified_patient_name_text.textContent = response.patient_name;
+    },
+    error: function (xhr) {
+      patient_error_message.style.display = "block";
+      patient_verified_area.style.display = "none";
+      patient_error_message.textContent = xhr.responseJSON?.error;
+    },
+  });
+});

@@ -3,7 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     {% block head %}{% endblock %}
+        <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        background-color: #292929;
+        color: #fff;
+      }
+
+      a,
+      a:visited {
+        color: #fff;
+      }
+
+      hr,
+      table,
+      th,
+      td,
+      fieldset,
+      input,
+      textarea,
+      select,
+      button {
+        border-color: #fff;
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        background-color: #353535;
+        color: #fff;
+      }
+
+      ::placeholder {
+        color: #ccc;
+      }
+    </style>
   </head>
   <body>
     {% block body %}{% endblock %}

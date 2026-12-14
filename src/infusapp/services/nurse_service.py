@@ -14,7 +14,7 @@ class NurseService:
         self.nurse_rep = nurse_rep
 
     def login(self, user_input: str, pw: str) -> Nurse | None:
-        user_input = user_input.strip()
+        user_input = user_input.strip().title()
         match: Row | None = self.nurse_rep.search_by_input(user_input=user_input)
         val_pw: bool = (
             self.ver_pw(pw=pw, hashed_pw=match["hash_pw"])
